@@ -1,0 +1,17 @@
+/* Demo-only additions; styles.css is the real app's, unchanged. */
+.demo-banner {
+  margin: -8px 0 16px;
+  padding: 8px 14px;
+  border-radius: var(--border-radius-md);
+  font-size: 13px;
+  line-height: 1.45;
+  text-align: center;
+  color: var(--color-text-info);
+  background: var(--color-background-info);
+}
+.demo-banner a {
+  color: inherit;
+  margin-left: 6px;
+  white-space: nowrap;
+}
+#deleteAccountBtn[hidden] { display: none; }

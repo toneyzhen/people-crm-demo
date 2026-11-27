@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>People · Demo</title>
+  <meta name="description" content="A demo of People, a personal CRM for remembering the people in your life. Sample people, and nothing leaves your browser." />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="demo.css" />
+</head>
+<body>
+  <div id="appBusy" class="crm-busy" role="status">Loading…</div>
+
+  <div class="app" hidden>
+    <p class="demo-banner"><strong>Demo.</strong> These people are made up, and your changes stay in this browser. Start over from <strong>Settings → Reset demo</strong>. <a href="https://toneyzhen.github.io/">Made by Toney Zhen</a></p>
+
+    <header class="app-header">
+      <div class="app-header-row">
+        <div>
+          <h1>People</h1>
+          <p class="app-subtitle">A place to remember things about everyone you know.</p>
+        </div>
+        <div class="app-header-actions">
+          <span id="syncStatus" class="crm-sync-status" role="status" hidden></span>
+          <details id="settingsMenu" class="crm-menu">
+            <summary>⚙ Settings</summary>
+            <div class="crm-menu-panel">
+              <button id="exportAllBtn" class="crm-menu-item">Export everything</button>
+              <button id="importBtn" class="crm-menu-item">Import</button>
+              <input type="file" id="importFile" accept="application/json,.json" hidden />
+              <button id="trashBtn" class="crm-menu-item">Trash</button>
+              <button id="signOutBtn" class="crm-menu-item">Reset demo</button>
+              <!-- The real app's account deletion; app.js expects the button, so it stays, hidden -->
+              <button id="deleteAccountBtn" class="crm-menu-item" hidden>Delete account…</button>
+            </div>
+          </details>
+        </div>
+      </div>
+    </header>
+
+    <div class="crm-quickbar">
+      <div class="crm-capture">
+        <span id="captureFor" class="crm-capture-chip" hidden></span>
+        <input id="quickAdd" type="text" autocomplete="off" role="combobox" aria-autocomplete="list"
+          aria-controls="captureSuggest" aria-expanded="false"
+          aria-label="Add someone by name, or pick someone to add a note to"
+          placeholder="Add someone, or Name: a note" />
+        <div id="captureSuggest" class="crm-capture-suggest" role="listbox" aria-label="People" hidden></div>
+      </div>
+      <button id="addPersonBtn" class="crm-btn-primary">Add</button>
+      <div id="quickAddStatus" class="crm-quickbar-status" role="status"></div>
+    </div>
+
+    <div class="crm">
+      <aside class="crm-sidebar">
+        <div class="crm-sidebar-header">
+          <button id="homeBtn" class="crm-nav-btn" data-action="home">Home</button>
+          <input type="search" class="crm-search" id="search" placeholder="Search people..." />
+          <select id="sortMode" class="crm-sort">
+            <option value="recent">Recently updated</option>
+            <option value="name">Name (A–Z)</option>
+            <option value="birthday">Soonest birthday</option>
+            <option value="added">Recently added</option>
+          </select>
+        </div>
+        <div class="crm-people-list" id="peopleList"></div>
+      </aside>
+
+      <main class="crm-main" id="main">
+        <div class="crm-empty">Select someone, or add a new person to get started.</div>
+      </main>
+    </div>
+  </div>
+
+  <input type="file" id="photoFile" accept="image/*" hidden />
+
+  <div id="toast" class="crm-toast" role="status" hidden></div>
+
+  <dialog id="askDialog" class="crm-dialog">
+    <form method="dialog">
+      <p id="askText" class="crm-dialog-text"></p>
+      <div class="crm-dialog-actions">
+        <button id="askCancel" value="cancel" class="btn-small">Cancel</button>
+        <button id="askOk" value="ok" class="btn-small crm-btn-primary">OK</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script type="module" src="storage.js"></script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
